@@ -121,6 +121,8 @@ output and D2 in the op-amp supply.
 
 ## Pin assignment of the running unit (NodeMCU)
 
+![Wiring of the running test build](../docs/images/wiring.svg)
+
 Source: `firmware/include/config.h`, which runs unchanged on the unit.
 
 | NodeMCU pin | GPIO | Function | Notes |

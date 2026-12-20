@@ -1,0 +1,57 @@
+name: Compatibility report / Kompatibilitätsbericht
+description: Tell us whether it works with your boiler / Funktioniert es mit deiner Therme?
+title: "[Compatibility] <boiler model>"
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Every boiler helps others decide. English or German is fine.
+        Danke für die Rückmeldung! Jede Therme hilft anderen. Deutsch oder Englisch ist in Ordnung.
+  - type: input
+    id: boiler
+    attributes:
+      label: Boiler model / Therme
+      description: Exact type from the rating plate, e.g. "VCW 182 E"
+      placeholder: VCW 182 E
+    validations:
+      required: true
+  - type: input
+    id: thermostat
+    attributes:
+      label: Replaced room controller / Ersetzter Raumregler
+      placeholder: VRT-QZA, VRT-PZA, none …
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result / Ergebnis
+      options:
+        - Works / Funktioniert
+        - Works partly / Teilweise
+        - Does not work / Funktioniert nicht
+        - Only measured, not connected yet / Nur gemessen
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Measurements / Messwerte
+      description: |
+        Optional but very helpful: voltage between terminals 7 and 9, voltage on terminal 8 per stage,
+        resulting flow temperature. / Optional, aber sehr hilfreich: Spannung 7–9, Spannung an Klemme 8 je Stufe,
+        Vorlauftemperatur.
+      placeholder: |
+        7–9: 24.1 V
+        Stage 1: 11.8 V → 32 °C
+        Stage 9: 16.2 V → 84 °C
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: Controller board and output stage / Controller und Endstufe
+      placeholder: NodeMCU v2 + LM324 stage as in hardware/README.md
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Anmerkungen
+      description: Anything else, photos welcome / Sonstiges, Fotos willkommen

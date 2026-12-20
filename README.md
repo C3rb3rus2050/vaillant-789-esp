@@ -68,7 +68,7 @@ This project interfaces with a **gas-fired appliance**. Use at your own risk; no
 |---|---|
 | Vaillant VCW 182 E | ✅ running since 2023 |
 | Room thermostat being replaced | VRT-QZA (VRT-PZA probably identical baseplate) |
-| other Vaillant units with 7-8-9 terminal | ❓ probably — please report in an issue |
+| other Vaillant units with 7-8-9 terminal | ❓ probably — please [report your boiler](https://github.com/C3rb3rus2050/vaillant-789-esp/issues/new?template=compatibility.yml) |
 
 ## How it works
 

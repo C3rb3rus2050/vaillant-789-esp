@@ -71,7 +71,7 @@ Das Projekt greift in die Steuerung eines **Gasgeräts** ein. Nutzung auf eigene
 |---|---|
 | Vaillant VCW 182 E | ✅ läuft seit 2023 |
 | Ersetzter Raumregler | VRT-QZA (VRT-PZA vermutlich gleiche Grundplatte) |
-| andere Vaillant-Geräte mit 7-8-9-Klemme | ❓ wahrscheinlich – bitte per Issue melden |
+| andere Vaillant-Geräte mit 7-8-9-Klemme | ❓ wahrscheinlich – bitte [deine Therme melden](https://github.com/C3rb3rus2050/vaillant-789-esp/issues/new?template=compatibility.yml) |
 
 ## Aufbau
 

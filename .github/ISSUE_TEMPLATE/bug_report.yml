@@ -1,0 +1,36 @@
+name: Bug report / Fehler melden
+description: Something does not work as described / Etwas funktioniert nicht wie beschrieben
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a hobby project; answers can take a while. / Freizeitprojekt, Antworten können dauern.
+        ⚠️ If your boiler behaves dangerously, disconnect the controller and contact a heating engineer first.
+        ⚠️ Verhält sich die Therme gefährlich: Steuerung abklemmen und zuerst einen Fachbetrieb rufen.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Was ist passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Was hast du erwartet?
+  - type: input
+    id: version
+    attributes:
+      label: Firmware version or commit / Firmware-Version oder Commit
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      description: Boiler, controller (Node-RED / Home Assistant / other), board
+      placeholder: VCW 182 E, Home Assistant 2026.12, NodeMCU v2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Status JSON / serial log
+      description: Content of home/vaillant/esp1/status or serial output (115200 baud). Remove passwords.
+      render: text
