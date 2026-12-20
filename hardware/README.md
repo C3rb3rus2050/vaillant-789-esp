@@ -23,8 +23,10 @@ op-amp has stayed the same since the beginning. In detail:
 
 | File | Content | Status |
 |---|---|---|
-| `Thermostat_with_Relais.sch` / `.brd` | ESP-12E/F board with the op-amp output stage that is still in use, DS18B20, unused relay | Routed, worked; superseded by the NodeMCU build |
-| `Thermostat_Bedienteil.sch` / `.brd` | Control panel: 128×64 OLED (I²C), 4 push buttons with RC debounce | Routed, in use |
+| `Thermostat_with_Relais.sch` / `.brd` · [PDF](Thermostat_with_Relais.pdf) | ESP-12E/F board with the op-amp output stage that is still in use, DS18B20, unused relay | Routed, worked; superseded by the NodeMCU build |
+| `Thermostat_Bedienteil.sch` / `.brd` · [PDF](Thermostat_Bedienteil.pdf) | Control panel: 128×64 OLED (I²C), 4 push buttons with RC debounce | Routed, in use |
+
+The PDFs show the schematics for anyone without Eagle or KiCad.
 
 > **Work in progress.** The next hardware revision is planned with an ESP32, a better built-in temperature
 > sensor, a new display and operating concept, and as a clip-on replacement for the VRT-QZA.
