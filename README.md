@@ -14,7 +14,7 @@ with physical buttons, an OLED display and a safe stand-alone fallback.
   <img src="docs/images/display.jpg" width="40%" alt="OLED display with time, room temperature, heating state, flow stage and setpoint">
 </p>
 
-*Left: the controller inside the housing of an original Vaillant VRT-QZA, on the original wall baseplate.
+*Left: test build inside the housing of an old Vaillant VRT-QZA, on the original wall baseplate.
 Right: the display with time, heating state, flow stage and setpoint.*
 
 ## Why
@@ -33,8 +33,9 @@ on terminals, no changes in the boiler. Going back to the original thermostat ta
 
 *Original VRT-QZA wall baseplate: the three wires from the boiler (terminals 7, 8, 9) stay where they are.*
 
-**Today** the prototype is hand-wired into the housing of an original VRT-QZA (NodeMCU, op-amp board, RTC and
-control panel, see [hardware/](hardware/)) and clips onto the original baseplate.
+**Today** there is a test build: an old VRT-QZA with the clock mechanism removed, and NodeMCU, op-amp board,
+RTC and control panel wired in free-floating (see [hardware/](hardware/)). It was made to find out how everything
+can be integrated, but it clips onto the original baseplate and has been controlling the heating for a long time.
 **Goal** is a version anyone can rebuild without hand wiring: one PCB or a clip-on housing that fits the baseplate.
 
 ## Features

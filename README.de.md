@@ -14,7 +14,7 @@ MQTT-Client. Mit Tastern, OLED-Display und einem sicheren Notbetrieb ohne Server
   <img src="docs/images/display.jpg" width="40%" alt="OLED-Display mit Uhrzeit, Raumtemperatur, Heizstatus, Vorlaufstufe und Soll">
 </p>
 
-*Links: die Steuerung im Gehäuse eines originalen Vaillant VRT-QZA, auf der originalen Wand-Grundplatte.
+*Links: Versuchsaufbau im Gehäuse eines alten Vaillant VRT-QZA, auf der originalen Wand-Grundplatte.
 Rechts: das Display mit Uhrzeit, Heizstatus, Vorlaufstufe und Soll.*
 
 ## Warum
@@ -33,8 +33,9 @@ schrauben, nichts an der Therme ändern. Der Rückbau auf den Originalregler dau
 
 *Originale Grundplatte des VRT-QZA: die drei Adern von der Therme (Klemmen 7, 8, 9) bleiben, wie sie sind.*
 
-**Heute** ist der Prototyp von Hand in das Gehäuse eines originalen VRT-QZA eingebaut (NodeMCU, OPV-Platine, RTC
-und Bedienteil, siehe [hardware/](hardware/)) und wird auf die originale Grundplatte geklipst.
+**Heute** gibt es einen Versuchsaufbau: ein alter VRT-QZA, Uhrwerk entfernt, NodeMCU, OPV-Platine, RTC und
+Bedienteil frei schwebend eingebaut (siehe [hardware/](hardware/)). Er sollte zeigen, wie sich alles integrieren
+lässt, sitzt aber auf der originalen Grundplatte und steuert die Heizung schon lange im echten Betrieb.
 **Ziel** ist eine Version, die jeder ohne Verdrahtung nachbauen kann: eine Platine oder ein Aufsteckgehäuse
 passend zur Grundplatte.
 

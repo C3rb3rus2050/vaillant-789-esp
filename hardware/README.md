@@ -33,8 +33,10 @@ op-amp has stayed the same since the beginning. In detail:
 >
 ## Photos of the running unit
 
-The prototype is hand-wired into the housing of an original VRT-QZA. The original thermostat PCB with its contacts
-stays in the housing, so the unit clips onto the original wall baseplate like the old thermostat.
+This is a **test build**: an old VRT-QZA with the clock mechanism removed, everything wired in free-floating, to find
+out how the electronics can be integrated. The original thermostat PCB with its contacts stays in the housing, so
+the unit clips onto the original wall baseplate like the old thermostat. Despite being a test build, it has been
+actively controlling the heating for a long time.
 
 | | |
 |---|---|
@@ -47,7 +49,7 @@ stays in the housing, so the unit clips onto the original wall baseplate like th
 
 ## Target: clip-on replacement for the VRT-QZA (next revision)
 
-The running prototype already sits in an original VRT-QZA housing (see photos above), but it is hand-wired.
+The test build already sits in an old VRT-QZA housing (see photos above), but it is wired free-floating.
 The next revision should be reproducible: a PCB (or own clip-on housing) for the **original VRT-QZA / VRT-PZA wall
 baseplate**, with no rewiring.
 
