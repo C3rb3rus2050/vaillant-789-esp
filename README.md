@@ -73,9 +73,9 @@ This project interfaces with a **gas-fired appliance**. Use at your own risk; no
 ## How it works
 
 ```
-Home Assistant / Node-RED ──MQTT──► ESP8266 ──PWM──► optocoupler ─► RC filter ─► LM324 (×5.3) ──► terminal 8
-                                       ▲                                                            terminal 7: +24 V
-                         buttons, OLED, NTC, DS3231                                                 terminal 9: GND
+Home Assistant / Node-RED ──MQTT──► ESP8266 ──PWM──► smoothing ─► LM324 (×5.3) ──► terminal 8
+                                       ▲                                           terminal 7: +24 V
+                         buttons, OLED, NTC, DS3231                                terminal 9: GND
 ```
 
 The control logic (heating curve, room control, schedules) runs in Node-RED or Home Assistant.

@@ -76,9 +76,9 @@ Das Projekt greift in die Steuerung eines **Gasgeräts** ein. Nutzung auf eigene
 ## Aufbau
 
 ```
-Home Assistant / Node-RED ──MQTT──► ESP8266 ──PWM──► Optokoppler ─► RC-Glied ─► LM324 (×5,3) ──► Klemme 8
-                                       ▲                                                          Klemme 7: +24 V
-                         Taster, OLED, NTC, DS3231                                                Klemme 9: Masse
+Home Assistant / Node-RED ──MQTT──► ESP8266 ──PWM──► Glättung ─► LM324 (×5,3) ──► Klemme 8
+                                       ▲                                          Klemme 7: +24 V
+                         Taster, OLED, NTC, DS3231                                Klemme 9: Masse
 ```
 
 Die eigentliche Regelung (Heizkurve, Einzelraumregelung, Zeitpläne) läuft in Node-RED oder Home Assistant.

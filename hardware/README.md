@@ -6,7 +6,7 @@ Eagle 9.6 files (`.sch` / `.brd`). They can be opened in Eagle or imported into 
 ## What is actually running
 
 The unit in operation is a **NodeMCU v2 (ESP-12E) wired to the op-amp output stage** of
-`Archiv/Thermostat_with_Relais.sch`. That PCB worked, but was modified long ago; only the boiler control via the
+`Thermostat_with_Relais.sch`. That PCB worked, but was modified long ago; only the boiler control via the
 op-amp has stayed the same since the beginning. In detail:
 
 | Part | Running unit |
@@ -23,10 +23,8 @@ op-amp has stayed the same since the beginning. In detail:
 
 | File | Content | Status |
 |---|---|---|
-| `Archiv/Thermostat_with_Relais.sch` / `.brd` | ESP-12E/F board with the op-amp output stage that is still in use, DS18B20, unused relay | Routed, worked; superseded by the NodeMCU build |
-| `Thermostat_Bedienteil.sch` / `.brd` | Control panel: 128×64 OLED (I²C), 4 push buttons with RC debounce | Routed |
-| `Thermostat.sch` / `.brd` | New design: optocoupler in the output stage, DS3231 on board, reset/flash buttons | Draft, **not routed** |
-| `Archiv/Thermostat_old_Design.*` | Earlier draft | Not routed |
+| `Thermostat_with_Relais.sch` / `.brd` | ESP-12E/F board with the op-amp output stage that is still in use, DS18B20, unused relay | Routed, worked; superseded by the NodeMCU build |
+| `Thermostat_Bedienteil.sch` / `.brd` | Control panel: 128×64 OLED (I²C), 4 push buttons with RC debounce | Routed, in use |
 
 > **Work in progress.** The next hardware revision is planned with an ESP32, a better built-in temperature
 > sensor, a new display and operating concept, and as a clip-on replacement for the VRT-QZA.
@@ -93,7 +91,7 @@ about 11.8 V (stage 1) to 16.2 V (stage 9); below that the burner stays off
 (see [../docs/messreihe-789-schnittstelle-alt.md](../docs/messreihe-789-schnittstelle-alt.md)).
 **Check the terminal assignment of your own boiler in its installation manual before connecting anything.**
 
-Signal chain (unchanged since the beginning, `Archiv/Thermostat_with_Relais.sch`):
+Signal chain (unchanged since the beginning, `Thermostat_with_Relais.sch`):
 
 1. The ESP outputs PWM on GPIO2 (1 kHz, 8 bit).
 2. C4 (10 µF) at the op-amp input smooths the PWM into a DC voltage. (R4/R5 in the schematic were only
@@ -104,10 +102,7 @@ Signal chain (unchanged since the beginning, `Archiv/Thermostat_with_Relais.sch`
 
 Everything is powered by the boiler's 24 V (MP1584 step-down module → 5 V). No mains voltage is involved.
 
-The new draft `Thermostat.sch` puts an optocoupler (LTV816) between the ESP and the filter and adds D1 at the
-output and D2 in the op-amp supply.
-
-## Output stage parts (from `Archiv/Thermostat_with_Relais.sch`)
+## Output stage parts (from `Thermostat_with_Relais.sch`)
 
 | Ref | Part | Value / type |
 |---|---|---|
