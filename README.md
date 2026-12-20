@@ -88,6 +88,7 @@ The ESP executes `on/off` and `stage 1–9` and takes over on its own if the con
 | [`firmware/`](firmware/) | ESP8266 firmware (PlatformIO, Arduino framework) |
 | [`hardware/`](hardware/) | Eagle schematics and boards, bill of materials, interface description |
 | [`docs/`](docs/) | Measurements of the 7-8-9 interface, OTA guide |
+| [`examples/`](examples/) | Node-RED flow and Home Assistant package to get started |
 
 ## Quick start
 
@@ -97,7 +98,8 @@ The ESP executes `on/off` and `stage 1–9` and takes over on its own if the con
 4. Check the sensor and board settings in `firmware/include/config.h`.
 5. Flash: `cd firmware && pio run -e esp8266 -t upload`
 6. Your controller must publish `home/vaillant/esp1/Reboot = 1` regularly (heartbeat, at least every 15 min)
-   plus `heaterOn/Off` and `Vorlauftemp`, see the MQTT table below.
+   plus `heaterOn/Off` and `Vorlauftemp`, see the MQTT table below. Ready-made starting points for
+   Node-RED and Home Assistant: [examples/](examples/).
 
 Details: [firmware/README.md](firmware/README.md).
 

@@ -1,0 +1,42 @@
+# Optional example: simple room thermostat in Home Assistant
+#
+# Switches the boiler on below "setpoint - 0.3 °C" and off above "setpoint + 0.3 °C",
+# using the ESP's own room sensor and setpoint. The flow stage stays as selected
+# (entity "Vorlaufstufe"), or set it with your own heating-curve automation.
+#
+# Use together with vaillant_789.yaml. Copy to <config>/packages/.
+# Check the entity IDs in Settings → Devices → "Vaillant" and adjust them below if they differ.
+# Not tested on the author's installation.
+
+automation:
+  - id: vaillant789_room_control_example
+    alias: "Vaillant: einfache Raumregelung (Beispiel)"
+    triggers:
+      - trigger: state
+        entity_id:
+          - sensor.vaillant_raumtemperatur
+          - number.vaillant_raum_soll
+      - trigger: time_pattern
+        minutes: "/5"
+    conditions:
+      - condition: state
+        entity_id: switch.vaillant_heizung_freigegeben
+        state: "on"
+      - condition: template
+        value_template: "{{ has_value('sensor.vaillant_raumtemperatur') and has_value('number.vaillant_raum_soll') }}"
+    actions:
+      - variables:
+          room: "{{ states('sensor.vaillant_raumtemperatur') | float }}"
+          setpoint: "{{ states('number.vaillant_raum_soll') | float }}"
+      - choose:
+          - conditions: "{{ room < setpoint - 0.3 }}"
+            sequence:
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.vaillant_therme
+          - conditions: "{{ room > setpoint + 0.3 }}"
+            sequence:
+              - action: switch.turn_off
+                target:
+                  entity_id: switch.vaillant_therme
+    mode: single

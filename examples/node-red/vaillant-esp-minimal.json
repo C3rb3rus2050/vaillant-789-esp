@@ -1,0 +1,443 @@
+[
+  {
+    "id": "vai789tab0000001",
+    "type": "tab",
+    "label": "Vaillant 7-8-9",
+    "disabled": false,
+    "info": "Minimal example for the vaillant-789-esp firmware. See examples/README.md."
+  },
+  {
+    "id": "vai789broker0001",
+    "type": "mqtt-broker",
+    "name": "MQTT broker",
+    "broker": "localhost",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "vai789c000000001",
+    "type": "comment",
+    "z": "vai789tab0000001",
+    "name": "1) Heartbeat – required",
+    "info": "The ESP only accepts remote control while it receives Reboot = 1 regularly.\nWithout it for 15 min it switches to its own fallback control.\nNever send it retained, and never send 0 (0 restarts the ESP).",
+    "x": 170,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "vai789i000000001",
+    "type": "inject",
+    "z": "vai789tab0000001",
+    "name": "every 60 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "60",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "1",
+    "payloadType": "str",
+    "x": 150,
+    "y": 80,
+    "wires": [
+      [
+        "vai789o000000001"
+      ]
+    ]
+  },
+  {
+    "id": "vai789o000000001",
+    "type": "mqtt out",
+    "z": "vai789tab0000001",
+    "name": "Reboot (not retained)",
+    "topic": "home/vaillant/esp1/Reboot",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "vai789broker0001",
+    "x": 410,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "vai789c000000002",
+    "type": "comment",
+    "z": "vai789tab0000001",
+    "name": "2) Boiler on/off and flow stage",
+    "info": "Replace these test injects with your own control logic (thermostat, schedule, heating curve).\nBoth topics are sent retained, so the ESP gets the current state right after a restart.",
+    "x": 200,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "vai789i000000002",
+    "type": "inject",
+    "z": "vai789tab0000001",
+    "name": "Heating on",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "on",
+    "payloadType": "str",
+    "x": 140,
+    "y": 180,
+    "wires": [
+      [
+        "vai789o000000002"
+      ]
+    ]
+  },
+  {
+    "id": "vai789i000000003",
+    "type": "inject",
+    "z": "vai789tab0000001",
+    "name": "Heating off",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "off",
+    "payloadType": "str",
+    "x": 140,
+    "y": 220,
+    "wires": [
+      [
+        "vai789o000000002"
+      ]
+    ]
+  },
+  {
+    "id": "vai789o000000002",
+    "type": "mqtt out",
+    "z": "vai789tab0000001",
+    "name": "heaterOn/Off (retained)",
+    "topic": "home/vaillant/esp1/heaterOn/Off",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "vai789broker0001",
+    "x": 420,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "vai789i000000004",
+    "type": "inject",
+    "z": "vai789tab0000001",
+    "name": "Stage 3 (~42 °C)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "3",
+    "payloadType": "num",
+    "x": 160,
+    "y": 280,
+    "wires": [
+      [
+        "vai789o000000003"
+      ]
+    ]
+  },
+  {
+    "id": "vai789i000000005",
+    "type": "inject",
+    "z": "vai789tab0000001",
+    "name": "Stage 5 (~52 °C)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "5",
+    "payloadType": "num",
+    "x": 160,
+    "y": 320,
+    "wires": [
+      [
+        "vai789o000000003"
+      ]
+    ]
+  },
+  {
+    "id": "vai789o000000003",
+    "type": "mqtt out",
+    "z": "vai789tab0000001",
+    "name": "Vorlauftemp (retained)",
+    "topic": "home/vaillant/esp1/Vorlauftemp",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "vai789broker0001",
+    "x": 420,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "vai789c000000003",
+    "type": "comment",
+    "z": "vai789tab0000001",
+    "name": "3) Example: flow stage from outdoor temperature",
+    "info": "Very simple heating curve as a starting point: send the outdoor temperature in °C as msg.payload.\nAdjust the numbers to your house.",
+    "x": 250,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "vai789i000000006",
+    "type": "inject",
+    "z": "vai789tab0000001",
+    "name": "Outdoor -5 °C (test)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "-5",
+    "payloadType": "num",
+    "x": 160,
+    "y": 420,
+    "wires": [
+      [
+        "vai789f000000001"
+      ]
+    ]
+  },
+  {
+    "id": "vai789i000000007",
+    "type": "inject",
+    "z": "vai789tab0000001",
+    "name": "Outdoor 10 °C (test)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "10",
+    "payloadType": "num",
+    "x": 160,
+    "y": 460,
+    "wires": [
+      [
+        "vai789f000000001"
+      ]
+    ]
+  },
+  {
+    "id": "vai789f000000001",
+    "type": "function",
+    "z": "vai789tab0000001",
+    "name": "Heating curve → stage 1–9",
+    "func": "// Example only: stage 2 at +15 °C outside, stage 7 at -10 °C outside\nconst t = Number(msg.payload);\nif (!Number.isFinite(t)) return null;\nconst stage = Math.round(2 + (15 - t) * 5 / 25);\nmsg.payload = Math.min(9, Math.max(1, stage));\nnode.status({text: t + ' °C → stage ' + msg.payload});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 440,
+    "wires": [
+      [
+        "vai789o000000003"
+      ]
+    ]
+  },
+  {
+    "id": "vai789c000000004",
+    "type": "comment",
+    "z": "vai789tab0000001",
+    "name": "4) Feedback from the ESP",
+    "info": "",
+    "x": 160,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "vai789m000000001",
+    "type": "mqtt in",
+    "z": "vai789tab0000001",
+    "name": "status (JSON)",
+    "topic": "home/vaillant/esp1/status",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "vai789broker0001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 560,
+    "wires": [
+      [
+        "vai789d000000001"
+      ]
+    ]
+  },
+  {
+    "id": "vai789d000000001",
+    "type": "debug",
+    "z": "vai789tab0000001",
+    "name": "ESP status",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 400,
+    "y": 560,
+    "wires": []
+  },
+  {
+    "id": "vai789m000000002",
+    "type": "mqtt in",
+    "z": "vai789tab0000001",
+    "name": "online",
+    "topic": "home/vaillant/esp1/online",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "vai789broker0001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 600,
+    "wires": [
+      [
+        "vai789d000000002"
+      ]
+    ]
+  },
+  {
+    "id": "vai789d000000002",
+    "type": "debug",
+    "z": "vai789tab0000001",
+    "name": "ESP online (1/0)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 410,
+    "y": 600,
+    "wires": []
+  },
+  {
+    "id": "vai789m000000003",
+    "type": "mqtt in",
+    "z": "vai789tab0000001",
+    "name": "state/#",
+    "topic": "home/vaillant/esp1/state/#",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "vai789broker0001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 640,
+    "wires": [
+      [
+        "vai789d000000003"
+      ]
+    ]
+  },
+  {
+    "id": "vai789d000000003",
+    "type": "debug",
+    "z": "vai789tab0000001",
+    "name": "Settings from buttons",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 420,
+    "y": 640,
+    "wires": []
+  }
+]

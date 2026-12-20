@@ -1,0 +1,142 @@
+# Home Assistant package for the vaillant-789-esp firmware
+#
+# Copy this file to <config>/packages/vaillant_789.yaml and enable packages in configuration.yaml:
+#
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# Requires the MQTT integration, connected to the same broker as the ESP.
+# Base topic: home/vaillant/esp1/ (MQTT_BASE in firmware/include/config.h).
+#
+# Not tested on the author's installation (it runs Node-RED). Feedback welcome.
+
+mqtt:
+  switch:
+    # Boiler on/off as requested by Home Assistant (your control logic).
+    # The state shows whether the ESP actually heats (it can differ, e.g. in fallback mode
+    # or when "Heating enabled" is off).
+    - name: "Therme"
+      unique_id: vaillant789_esp1_heater
+      command_topic: "home/vaillant/esp1/heaterOn/Off"
+      payload_on: "on"
+      payload_off: "off"
+      retain: true
+      state_topic: "home/vaillant/esp1/status"
+      value_template: "{{ 'on' if value_json.heater else 'off' }}"
+      state_on: "on"
+      state_off: "off"
+      availability_topic: "home/vaillant/esp1/online"
+      payload_available: "1"
+      payload_not_available: "0"
+      icon: mdi:fire
+      device: &device
+        identifiers: ["vaillant789_esp1"]
+        name: "Vaillant"
+        manufacturer: "DIY"
+        model: "vaillant-789-esp"
+
+    # Main switch "heating enabled" (same as the on/off button on the unit)
+    - name: "Heizung freigegeben"
+      unique_id: vaillant789_esp1_enabled
+      command_topic: "home/vaillant/esp1/cmd/enabled"
+      state_topic: "home/vaillant/esp1/state/enabled"
+      payload_on: "on"
+      payload_off: "off"
+      state_on: "on"
+      state_off: "off"
+      availability_topic: "home/vaillant/esp1/online"
+      payload_available: "1"
+      payload_not_available: "0"
+      icon: mdi:radiator
+      device: *device
+
+  select:
+    # Flow temperature stage 1–9 (≈ 32–84 °C on a VCW 182 E)
+    - name: "Vorlaufstufe"
+      unique_id: vaillant789_esp1_stage
+      command_topic: "home/vaillant/esp1/Vorlauftemp"
+      retain: true
+      options: ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+      state_topic: "home/vaillant/esp1/status"
+      value_template: "{{ value_json.stage | string }}"
+      availability_topic: "home/vaillant/esp1/online"
+      payload_available: "1"
+      payload_not_available: "0"
+      icon: mdi:thermometer-chevron-up
+      device: *device
+
+  number:
+    # Room setpoint stored on the ESP (display, buttons and fallback mode)
+    - name: "Raum-Soll"
+      unique_id: vaillant789_esp1_setpoint
+      command_topic: "home/vaillant/esp1/cmd/setpoint"
+      state_topic: "home/vaillant/esp1/state/setpoint"
+      min: 10
+      max: 28
+      step: 0.5
+      unit_of_measurement: "°C"
+      mode: box
+      availability_topic: "home/vaillant/esp1/online"
+      payload_available: "1"
+      payload_not_available: "0"
+      device: *device
+
+  sensor:
+    - name: "Raumtemperatur"
+      unique_id: vaillant789_esp1_room_temp
+      state_topic: "home/vaillant/esp1/status"
+      value_template: "{{ value_json.room_temp }}"  # null when the sensor is faulty → unknown
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+      device: *device
+
+    - name: "Vorlauf (Stufe)"
+      unique_id: vaillant789_esp1_flow_temp
+      state_topic: "home/vaillant/esp1/status"
+      value_template: "{{ value_json.flow_temp }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      device: *device
+
+    - name: "Betriebsart"
+      unique_id: vaillant789_esp1_mode
+      state_topic: "home/vaillant/esp1/status"
+      value_template: "{{ value_json.mode }}"  # startup / remote / fallback
+      icon: mdi:state-machine
+      device: *device
+
+    - name: "WLAN-Signal"
+      unique_id: vaillant789_esp1_rssi
+      state_topic: "home/vaillant/esp1/status"
+      value_template: "{{ value_json.rssi }}"
+      unit_of_measurement: "dBm"
+      device_class: signal_strength
+      entity_category: diagnostic
+      device: *device
+
+  binary_sensor:
+    - name: "Online"
+      unique_id: vaillant789_esp1_online
+      state_topic: "home/vaillant/esp1/online"
+      payload_on: "1"
+      payload_off: "0"
+      device_class: connectivity
+      entity_category: diagnostic
+      device: *device
+
+automation:
+  # Required: heartbeat. Without "Reboot = 1" for 15 min the ESP switches to its own fallback control.
+  # Never retained, never "0" (that restarts the ESP).
+  - id: vaillant789_heartbeat
+    alias: "Vaillant: Lebenszeichen an ESP"
+    triggers:
+      - trigger: time_pattern
+        minutes: "/1"
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: "home/vaillant/esp1/Reboot"
+          payload: "1"
+          retain: false
+    mode: single

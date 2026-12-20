@@ -91,6 +91,7 @@ Der ESP setzt `ein/aus` und `Stufe 1–9` um und übernimmt selbst, wenn der Reg
 | [`firmware/`](firmware/) | ESP8266-Firmware (PlatformIO, Arduino) |
 | [`hardware/`](hardware/) | Eagle-Schaltpläne und Platinen, Stückliste, Beschreibung der Schnittstelle |
 | [`docs/`](docs/) | Messreihen der 7-8-9-Schnittstelle, OTA-Anleitung |
+| [`examples/`](examples/) | Node-RED-Flow und Home-Assistant-Paket für den Einstieg |
 
 ## Schnellstart
 
@@ -101,6 +102,7 @@ Der ESP setzt `ein/aus` und `Stufe 1–9` um und übernimmt selbst, wenn der Reg
 5. Flashen: `cd firmware && pio run -e esp8266 -t upload`
 6. Der Regler muss regelmäßig `home/vaillant/esp1/Reboot = 1` senden (Lebenszeichen, mindestens alle 15 min),
    dazu `heaterOn/Off` und `Vorlauftemp`. Alle Topics: siehe [README.md](README.md#mqtt-topics).
+   Fertige Startpunkte für Node-RED und Home Assistant: [examples/](examples/).
 
 Details: [firmware/README.md](firmware/README.md).
 
