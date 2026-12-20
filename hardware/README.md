@@ -60,7 +60,7 @@ which the thermostat plugs into. The label reads "Nur Kleinspannung / low voltag
 and shows the terminal assignment for VC/VCW boilers (7, 8, 9).
 
 > **Note on the 10 mA rating:** the label rates the original thermostat at ≤ 10 mA. The ESP and display draw more
-> from terminal 7. This has run without problems on a VCW 182 E for three years, but on other boilers check that
+> from terminal 7. This has run without problems on a VCW A 182 E for three years, but on other boilers check that
 > the 24 V supply stays stable (measure the current and voltage under Wi-Fi load).
 
 Requirements for the new board and housing:
@@ -80,7 +80,7 @@ Requirements for the new board and housing:
 
 ## How the 7-8-9 interface is driven
 
-Older Vaillant boilers (e.g. VCW … E series) have a three-pole terminal for an external controller:
+Older Vaillant boilers (e.g. thermoblock VC/VCW … E series) have a three-pole terminal for an external controller:
 
 | Terminal | Function | Board net |
 |---|---|---|

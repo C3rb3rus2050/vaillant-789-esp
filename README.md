@@ -6,7 +6,7 @@ with physical buttons, an OLED display and a safe stand-alone fallback.
 
 🇩🇪 [Deutsche Version](README.de.md)
 
-> 🚧 **Work in progress** – running stable 24/7 on a **Vaillant VCW 182 E** since 2023, still being developed
+> 🚧 **Work in progress** – running stable 24/7 on a **Vaillant thermoblock VCW A 182 E** since 2023, still being developed
 > (ESP32, better temperature sensor, new display and controls are planned; see the roadmap).
 
 <p>
@@ -66,7 +66,7 @@ This project interfaces with a **gas-fired appliance**. Use at your own risk; no
 
 | Boiler | Status |
 |---|---|
-| Vaillant VCW 182 E | ✅ running since 2023 |
+| Vaillant thermoblock VCW A 182 E | ✅ running since 2023 |
 | Room thermostat being replaced | VRT-QZA (VRT-PZA probably identical baseplate) |
 | other Vaillant units with 7-8-9 terminal | ❓ probably — please [report your boiler](https://github.com/C3rb3rus2050/vaillant-789-esp/issues/new?template=compatibility.yml) |
 
@@ -132,7 +132,7 @@ Base topic: `home/vaillant/esp1/` (configurable in `config.h`).
 | Control voltage (V) | 11.8 | 12.4 | 12.9 | 13.5 | 14.0 | 14.6 | 15.1 | 15.7 | 16.2 |
 | Flow temperature (°C, mean) | 32 | 36 | 42 | 47 | 52 | 57 | 67 | 76 | 84 |
 
-Voltages are interpolated between the measured end points; temperatures measured on a VCW 182 E,
+Voltages are interpolated between the measured end points; temperatures measured on a VCW A 182 E,
 see [docs/](docs/). Your system will differ.
 
 ## Roadmap

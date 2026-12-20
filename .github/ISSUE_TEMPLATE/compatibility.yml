@@ -12,8 +12,8 @@ body:
     id: boiler
     attributes:
       label: Boiler model / Therme
-      description: Exact type from the rating plate, e.g. "VCW 182 E"
-      placeholder: VCW 182 E
+      description: Exact type from the rating plate, e.g. "VCW A 182 E"
+      placeholder: VCW A 182 E
     validations:
       required: true
   - type: input

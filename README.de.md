@@ -6,7 +6,7 @@ MQTT-Client. Mit Tastern, OLED-Display und einem sicheren Notbetrieb ohne Server
 
 🇬🇧 [English version](README.md)
 
-> 🚧 **Work in progress** – läuft seit 2023 stabil rund um die Uhr an einer **Vaillant VCW 182 E** und wird
+> 🚧 **Work in progress** – läuft seit 2023 stabil rund um die Uhr an einer **Vaillant thermoblock VCW A 182 E** und wird
 > weiterentwickelt (ESP32, besserer Temperatursensor, neues Display und neue Bedienung sind geplant).
 
 <p>
@@ -69,7 +69,7 @@ Das Projekt greift in die Steuerung eines **Gasgeräts** ein. Nutzung auf eigene
 
 | Therme | Stand |
 |---|---|
-| Vaillant VCW 182 E | ✅ läuft seit 2023 |
+| Vaillant thermoblock VCW A 182 E | ✅ läuft seit 2023 |
 | Ersetzter Raumregler | VRT-QZA (VRT-PZA vermutlich gleiche Grundplatte) |
 | andere Vaillant-Geräte mit 7-8-9-Klemme | ❓ wahrscheinlich – bitte [deine Therme melden](https://github.com/C3rb3rus2050/vaillant-789-esp/issues/new?template=compatibility.yml) |
 
@@ -113,7 +113,7 @@ Details: [firmware/README.md](firmware/README.md).
 | Steuerspannung (V) | 11,8 | 12,4 | 12,9 | 13,5 | 14,0 | 14,6 | 15,1 | 15,7 | 16,2 |
 | Vorlauf (°C, Mittel) | 32 | 36 | 42 | 47 | 52 | 57 | 67 | 76 | 84 |
 
-Spannungen zwischen den gemessenen Endpunkten interpoliert, Temperaturen gemessen an einer VCW 182 E,
+Spannungen zwischen den gemessenen Endpunkten interpoliert, Temperaturen gemessen an einer VCW A 182 E,
 siehe [docs/](docs/). Jede Anlage weicht ab.
 
 ## Geplant

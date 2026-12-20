@@ -51,7 +51,7 @@ mqtt:
       device: *device
 
   select:
-    # Flow temperature stage 1–9 (≈ 32–84 °C on a VCW 182 E)
+    # Flow temperature stage 1–9 (≈ 32–84 °C on a VCW A 182 E)
     - name: "Vorlaufstufe"
       unique_id: vaillant789_esp1_stage
       command_topic: "home/vaillant/esp1/Vorlauftemp"

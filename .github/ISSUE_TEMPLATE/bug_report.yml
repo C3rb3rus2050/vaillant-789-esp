@@ -27,7 +27,7 @@ body:
     attributes:
       label: Setup
       description: Boiler, controller (Node-RED / Home Assistant / other), board
-      placeholder: VCW 182 E, Home Assistant 2026.12, NodeMCU v2
+      placeholder: VCW A 182 E, Home Assistant 2026.12, NodeMCU v2
   - type: textarea
     id: logs
     attributes:
