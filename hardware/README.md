@@ -96,8 +96,9 @@ about 11.8 V (stage 1) to 16.2 V (stage 9); below that the burner stays off
 Signal chain (unchanged since the beginning, `Thermostat_with_Relais.sch`):
 
 1. The ESP outputs PWM on GPIO2 (1 kHz, 8 bit).
-2. C4 (10 µF) at the op-amp input smooths the PWM into a DC voltage. (R4/R5 in the schematic were only
-   positions for trying out values during development and are not fitted in the final build.)
+2. The PWM goes through a **wire bridge** straight to C4 (10 µF) and the op-amp input. R4/R5 in the schematic were
+   two parallel positions for trying out series resistor values during development; in the final build they are
+   replaced by a wire bridge.
 3. IC1 (LM324, powered from the boiler's 24 V) amplifies it as a non-inverting amplifier,
    gain 1 + R6/R7 = 1 + 20 k/4.7 k ≈ 5.3, so 3.3 V → ≈ 17 V maximum, and drives terminal 8.
 4. "Boiler off" = PWM 0 → 0 V on terminal 8.
@@ -109,6 +110,7 @@ Everything is powered by the boiler's 24 V (MP1584 step-down module → 5 V). No
 | Ref | Part | Value / type |
 |---|---|---|
 | IC1 | Quad op-amp | LM324D (SO-14) |
+| R4/R5 | – | **wire bridge** (positions were only for trying out values) |
 | C4 | Capacitor 0805 | 10 µF |
 | R6 | Resistor 0805 | 20 kΩ (feedback) |
 | R7 | Resistor 0805 | 4.7 kΩ (to GND) |

@@ -39,7 +39,7 @@
   <text x="350" y="315" class="pin">V+ 24 V</text>
   <text x="350" y="405" class="pin">GND</text>
   <text x="550" y="345" class="pinr">PWM in</text>
-  <text x="350" y="345" class="sub">C4 10 µF smooths PWM</text>
+  <text x="350" y="345" class="sub">wire bridge → C4 10 µF</text>
   <text x="350" y="363" class="sub">non-inverting, gain 1 + 20k/4.7k ≈ 5.3</text>
   <text x="350" y="381" class="sub">stage 1–9 → 11.8–16.2 V, off → 0 V</text>
 
