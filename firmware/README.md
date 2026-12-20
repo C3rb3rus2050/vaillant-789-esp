@@ -33,8 +33,8 @@ PlatformIO-Projekt, Arduino-Framework. Board in `platformio.ini`: `nodemcuv2` (E
 Nach dem Flashen `room_temp` im Status-Topic mit einem Thermometer vergleichen und die Abweichung als
 `TEMP_OFFSET` eintragen. `adc` zeigt den Rohwert, falls etwas nicht stimmt.
 
-Die Pinbelegung in `config.h` entspricht dem laufenden Aufbau und weicht teilweise von den Schaltplänen ab,
-siehe [../hardware/README.md](../hardware/README.md#pin-assignment-of-the-running-board).
+Die Pinbelegung in `config.h` entspricht dem laufenden Aufbau (NodeMCU v2 mit OPV-Endstufe, DS3231 an I²C),
+siehe [../hardware/README.md](../hardware/README.md#pin-assignment-of-the-running-unit-nodemcu).
 
 ## Flashen
 

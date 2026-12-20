@@ -3,17 +3,35 @@
 Eagle 9.6 files (`.sch` / `.brd`). They can be opened in Eagle or imported into KiCad
 (*File → Import → Non-KiCad Project → Eagle*).
 
+## What is actually running
+
+The unit in operation is a **NodeMCU v2 (ESP-12E) wired to the op-amp output stage** of
+`Archiv/Thermostat_with_Relais.sch`. That PCB worked, but was modified long ago; only the boiler control via the
+op-amp has stayed the same since the beginning. In detail:
+
+| Part | Running unit |
+|---|---|
+| Controller | NodeMCU v2 (ESP-12E), powered from the boiler's 24 V via step-down |
+| Boiler control | PWM → RC filter → LM324 (×5.3) → terminal 8, **unchanged** from `Thermostat_with_Relais.sch` |
+| Room sensor | NTC on A0 (NodeMCU voltage divider, 0–3.2 V) |
+| RTC | DS3231 module, added with flying wires on the I²C bus |
+| Display | 128×64 SSD1306 OLED (I²C) |
+| Buttons | 5 push buttons, active high |
+| Relay | on the PCB, **never used** |
+
+## Files
+
 | File | Content | Status |
 |---|---|---|
-| `Archiv/Thermostat_with_Relais.sch` / `.brd` | **Running board** (in use since 2023): ESP-12E/F, 24 V → 5 V → 3.3 V supply, PWM → RC filter → LM324, DS18B20, 5 V relay with potential-free contact | Routed, in operation |
-| `Thermostat_Bedienteil.sch` / `.brd` | Control panel: 128×64 OLED (I²C), push buttons with RC debounce | Routed |
-| `Thermostat.sch` / `.brd` | New design: optocoupler in the output stage, DS3231 RTC, on-board reset/flash buttons | Draft, **not routed** |
-| `Archiv/Thermostat_old_Design.*` | Earlier draft without relay | Not routed |
+| `Archiv/Thermostat_with_Relais.sch` / `.brd` | ESP-12E/F board with the op-amp output stage that is still in use, DS18B20, unused relay | Routed, worked; superseded by the NodeMCU build |
+| `Thermostat_Bedienteil.sch` / `.brd` | Control panel: 128×64 OLED (I²C), 4 push buttons with RC debounce | Routed |
+| `Thermostat.sch` / `.brd` | New design: optocoupler in the output stage, DS3231 on board, reset/flash buttons | Draft, **not routed** |
+| `Archiv/Thermostat_old_Design.*` | Earlier draft | Not routed |
 
 > **Work in progress.** The next hardware revision is planned with an ESP32, a better built-in temperature
-> sensor and a new display and operating concept.
+> sensor, a new display and operating concept, and as a clip-on replacement for the VRT-QZA.
 >
-> **TODO before release:** Gerber files and a photo of the running board, values of R4/R5.
+> **TODO:** photo of the running unit, values of R4/R5.
 
 ## Target: clip-on replacement for the VRT-QZA (next revision)
 
@@ -55,117 +73,59 @@ about 11.8 V (stage 1) to 16.2 V (stage 9); below that the burner stays off
 (see [../docs/messreihe-789-schnittstelle-alt.md](../docs/messreihe-789-schnittstelle-alt.md)).
 **Check the terminal assignment of your own boiler in its installation manual before connecting anything.**
 
-Signal chain on the running board (`Archiv/Thermostat_with_Relais.sch`):
+Signal chain (unchanged since the beginning, `Archiv/Thermostat_with_Relais.sch`):
 
-1. The ESP outputs PWM on GPIO2 (1 kHz, 8 bit). Jumper JP1 routes GPIO2 either to the PWM stage or to the relay.
+1. The ESP outputs PWM on GPIO2 (1 kHz, 8 bit).
 2. R4/R5 and C4 (10 µF) smooth the PWM into a DC voltage.
 3. IC1 (LM324, powered from the boiler's 24 V) amplifies it as a non-inverting amplifier,
    gain 1 + R6/R7 = 1 + 20 k/4.7 k ≈ 5.3, so 3.3 V → ≈ 17 V maximum, and drives terminal 8.
-4. Optional: relay K1 (driven by Q1) provides a potential-free contact on X1 (IN/OUT),
-   e.g. for a room-thermostat input. The current firmware does not use it.
+4. "Boiler off" = PWM 0 → 0 V on terminal 8.
+
+Everything is powered by the boiler's 24 V (MP1584 step-down module → 5 V). No mains voltage is involved.
 
 The new draft `Thermostat.sch` puts an optocoupler (LTV816) between the ESP and the filter and adds D1 at the
 output and D2 in the op-amp supply.
 
-The whole board is powered by the boiler's 24 V (MP1584 step-down module → 5 V, LD1117 → 3.3 V).
-No mains voltage is involved.
-
-## Bill of materials (running board, `Archiv/Thermostat_with_Relais.sch`)
+## Output stage parts (from `Archiv/Thermostat_with_Relais.sch`)
 
 | Ref | Part | Value / type |
 |---|---|---|
-| IC2 | WiFi module | ESP-12E or ESP-12F |
 | IC1 | Quad op-amp | LM324D (SO-14) |
-| U1 | LDO regulator | LD1117S33 (SOT-223) |
-| DCDC1 | Step-down module | MP1584 module (set to 5 V) |
-| U2 | Temperature sensor | DS18B20 (TO-92) |
-| K1 | Relay | 5 V, NA5WK |
-| Q1 | NPN transistor | MMBTA42 |
-| D1 | Diode (relay flyback) | MicroMELF |
-| R1 | Resistor 0805 | 100 kΩ |
-| R2, R7 | Resistors 0805 | 4.7 kΩ |
-| R4, R5 | Resistors 0805 | RC filter – **value TODO** |
-| R6 | Resistor 0805 | 20 kΩ |
-| R8 | Resistor 0805 | 10 kΩ |
-| R9, R10 | Resistors 0805 | 470 Ω |
-| C1, C2 | Capacitors 0805 | 100 nF |
-| C3, C4 | Capacitors 0805 | 10 µF |
-| X1 | Terminal block 5-pole, 5.0 mm (PTS 1,5/5) | 24 V−, 24 V+, SIGNAL, relay IN, relay OUT |
-| JP1 | Pin header 1×3 | PWM / GPIO2 / relay select |
-| JP2 | Pin header 1×6 | FTDI programming |
-| JP3, JP4 | Pin headers 1×2 | Flash, Reset |
-| JP5 | Pin header 1×7 | to control panel (buttons) |
-| JP6 | Pin header 1×4 | I²C to control panel |
+| R4, R5 | Resistors 0805 | PWM filter – **value TODO** |
+| C4 | Capacitor 0805 | 10 µF |
+| R6 | Resistor 0805 | 20 kΩ (feedback) |
+| R7 | Resistor 0805 | 4.7 kΩ (to GND) |
+| C2 | Capacitor 0805 | 100 nF (op-amp supply) |
+| DCDC1 | Step-down module | MP1584 module, set to 5 V |
+| – | Terminal block | to boiler terminals 7, 8, 9 |
 
-Control panel (`Thermostat_Bedienteil.sch`): 128×64 SSD1306 OLED (I²C), 4 push buttons,
-per button 1 kΩ + 10 kΩ + 10 nF (RC debounce).
+## Pin assignment of the running unit (NodeMCU)
 
-## Pin assignment of the running board
+Source: `firmware/include/config.h`, which runs unchanged on the unit.
 
-Source: schematic `Archiv/Thermostat_with_Relais.sch`, control panel `Thermostat_Bedienteil.sch` and
-`firmware/include/config.h`. Rows marked ⚠️ do not match between schematic and firmware; there the running unit
-was presumably modified by hand (**to be confirmed**).
-
-### ESP-12E/F (IC2)
-
-| GPIO | Net in schematic | Use in firmware | Notes |
+| NodeMCU pin | GPIO | Function | Notes |
 |---|---|---|---|
-| GPIO2 | `GPIO2` → JP1 pin 2 | `PIN_HEATER`: PWM output to the boiler | Jumper JP1 2–1 = PWM stage, 2–3 = relay. Must be HIGH at boot |
-| GPIO4 | `SDA` | I²C SDA (OLED, DS3231) | to JP6 pin 4 |
-| GPIO5 | `SCL` | I²C SCL (OLED, DS3231) | to JP6 pin 3 |
-| GPIO16 | `TASTER1` → JP5 pin 1 | `PIN_TASTER3`: room setpoint up | |
-| GPIO12 | `TASTER2` → JP5 pin 2 | `PIN_TASTER2`: room setpoint down | |
-| GPIO14 | `TASTER3` → JP5 pin 3 | `PIN_TASTER5`: flow stage up | |
-| GPIO15 | `TASTER5` → JP5 pin 5 | `PIN_TASTER1`: heating on/off | Pull-down (1 kΩ on the control panel); must be LOW at boot |
-| ⚠️ GPIO13 | `TEMP` (DS18B20 data, 4.7 kΩ pull-up R2) | `PIN_TASTER4`: flow stage down | JP5 pin 4 is not connected in the schematic |
-| ⚠️ A0 (ADC) | not connected | NTC room sensor (voltage divider) | `ADC_FULLSCALE_V` = 3.2 assumes a NodeMCU-style divider; a bare ESP-12 measures 0–1.0 V |
-| GPIO0 | `GPIO0` → R9 470 Ω → JP3 | boot mode | close JP3 while resetting = flash mode |
-| RST | `RST` → R10 470 Ω → JP4 | reset | close JP4 = reset |
-| GPIO1 / GPIO3 | `RX` / `TX` → JP2 | serial log, 115200 baud | |
-| EN | VCC | – | |
+| D4 | GPIO2 | PWM to the op-amp stage (`PIN_HEATER`) | must be HIGH at boot; on-board LED on the same pin |
+| D2 | GPIO4 | I²C SDA (OLED, DS3231) | |
+| D1 | GPIO5 | I²C SCL (OLED, DS3231) | |
+| D8 | GPIO15 | button heating on/off | must be LOW at boot (pull-down) |
+| D6 | GPIO12 | button room setpoint down | |
+| D0 | GPIO16 | button room setpoint up | no internal pull-up/-down on GPIO16 |
+| D7 | GPIO13 | button flow stage down | |
+| D5 | GPIO14 | button flow stage up | |
+| A0 | ADC | NTC room sensor | NodeMCU divider, full scale 3.2 V |
+| VIN | – | 5 V from the step-down module | |
+| GND | – | common ground with boiler terminal 9 | |
 
-Relay K1 (via R1 100 kΩ → Q1) is driven from JP1 pin 3 (`REL`). The firmware has no relay output; it is only
-used if JP1 is set to 2–3, and then GPIO2 switches the relay instead of the PWM stage.
+Buttons switch to 3.3 V (active high) and need a pull-down each; the control panel `Thermostat_Bedienteil.sch`
+uses 1 kΩ to GND plus 10 kΩ / 10 nF RC debounce per button.
 
-### Connectors
+NTC wiring as configured in the firmware: 3.3 V – NTC 100 kΩ (B 3950) – A0 – 100 kΩ – GND
+(`NTC_TO_GND = false`), calibrated with `TEMP_OFFSET`.
 
-**X1 – boiler (5-pole, 5.0 mm)**
-
-| Pin | Net | Boiler terminal |
-|---|---|---|
-| 1 | `24VDC-` | 9 (ground) |
-| 2 | `24VDC+` | 7 (+24 V) |
-| 3 | `SIGNAL` | 8 (control voltage) |
-| 4 | `IN` | relay contact (potential-free) |
-| 5 | `OUT` | relay contact (potential-free) |
-
-**JP5 – buttons to control panel (1×7)**, buttons switch to VCC (active high)
-
-| Pin | Net | GPIO | Button on control panel | Function (firmware) |
-|---|---|---|---|---|
-| 1 | `TASTER1` | 16 | S1 | setpoint up |
-| 2 | `TASTER2` | 12 | S3 | setpoint down |
-| 3 | `TASTER3` | 14 | S5 | flow stage up |
-| 4 | – | ⚠️ (13 in firmware) | not drawn | flow stage down |
-| 5 | `TASTER5` | 15 | S4 | heating on/off |
-| 6 | `VCC` | | | 3.3 V |
-| 7 | `GND` | | | |
-
-**JP6 – I²C to control panel (1×4):** 1 VCC (3.3 V) · 2 GND · 3 SCL · 4 SDA. The OLED (SSD1306, address 0x3C) sits
-on the control panel.
-
-**JP2 – FTDI programming (1×6):** 2 RX (← ESP TXD) · 3 TX (→ ESP RXD) · 4 VCC (3.3 V) · 6 GND · 1, 5 not connected.
-Use a 3.3 V adapter.
-
-**JP1 – output select (1×3):** 1 PWM stage · 2 GPIO2 · 3 relay driver.
-
-**JP3 / JP4:** flash / reset jumpers.
+I²C addresses: OLED 0x3C, DS3231 0x68.
 
 ### Open points
 
-- ⚠️ How is the 5th button (flow stage down) wired to GPIO13 on the running unit, and is the DS18B20 fitted?
-- ⚠️ How is the NTC connected to A0 (series resistor, NTC to GND or to 3.3 V)? Firmware: 100 kΩ NTC (B 3950)
-  with 100 kΩ series resistor, `NTC_TO_GND = false`.
-- Is a DS3231 RTC connected (e.g. via JP6)? The firmware works without it.
-- R8 (10 kΩ) has both ends on VCC in the schematic, probably an intended EN pull-up.
 - Values of R4/R5 (PWM filter).
+- Photo of the running unit.
