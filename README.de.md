@@ -142,7 +142,7 @@ Issues und Pull Requests sind willkommen.
 ## Lizenz
 
 - Firmware, Dokumentation und Beispiele: [GPL-3.0](LICENSE) – Änderungen, die weitergegeben werden, müssen ebenfalls unter GPL-3.0 offengelegt werden
-- Hardware (Schaltpläne, Platinen): [CERN-OHL-P-2.0](hardware/LICENSE)
+- Hardware (Schaltpläne, Platinen): [CERN-OHL-S-2.0](hardware/LICENSE) – das GPL-Gegenstück für Hardware: weitergegebene, geänderte Platinen müssen ebenfalls unter CERN-OHL-S offengelegt werden
 
 Copyright © 2023-2026 C3rb3rus2050
 

@@ -162,7 +162,7 @@ Documentation and code comments are partly German; English contributions are fin
 ## License
 
 - Firmware, documentation and examples: [GPL-3.0](LICENSE) – modified versions that are distributed must also be released under GPL-3.0
-- Hardware (schematics, boards): [CERN-OHL-P-2.0](hardware/LICENSE)
+- Hardware (schematics, boards): [CERN-OHL-S-2.0](hardware/LICENSE) – the hardware counterpart of the GPL: modified boards that are distributed must also be released under CERN-OHL-S
 
 Copyright © 2023-2026 C3rb3rus2050
 
