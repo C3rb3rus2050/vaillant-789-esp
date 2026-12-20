@@ -141,7 +141,9 @@ Issues und Pull Requests sind willkommen.
 
 ## Lizenz
 
-- Firmware und Dokumentation: [MIT](LICENSE)
+- Firmware, Dokumentation und Beispiele: [GPL-3.0](LICENSE) – Änderungen, die weitergegeben werden, müssen ebenfalls unter GPL-3.0 offengelegt werden
 - Hardware (Schaltpläne, Platinen): [CERN-OHL-P-2.0](hardware/LICENSE)
+
+Copyright © 2023-2026 C3rb3rus2050
 
 Vaillant ist eine Marke der Vaillant GmbH. Dieses Projekt steht in keiner Verbindung zu Vaillant.
