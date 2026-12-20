@@ -9,7 +9,13 @@ MQTT-Client. Mit Tastern, OLED-Display und einem sicheren Notbetrieb ohne Server
 > 🚧 **Work in progress** – läuft seit 2023 stabil rund um die Uhr an einer **Vaillant VCW 182 E** und wird
 > weiterentwickelt (ESP32, besserer Temperatursensor, neues Display und neue Bedienung sind geplant).
 
-<!-- TODO: Foto der eingebauten Platine + Screenshot des Dashboards -->
+<p>
+  <img src="docs/images/vrt-qza-front.jpg" width="49%" alt="Die Steuerung im Gehäuse eines originalen VRT-QZA an der Wand">
+  <img src="docs/images/display.jpg" width="40%" alt="OLED-Display mit Uhrzeit, Raumtemperatur, Heizstatus, Vorlaufstufe und Soll">
+</p>
+
+*Links: die Steuerung im Gehäuse eines originalen Vaillant VRT-QZA, auf der originalen Wand-Grundplatte.
+Rechts: das Display mit Uhrzeit, Heizstatus, Vorlaufstufe und Soll.*
 
 ## Warum
 
@@ -17,17 +23,20 @@ Neuere Vaillant-Thermen sprechen eBUS und sind mit [ebusd](https://github.com/jo
 Viele ältere Geräte haben nur die **Klemmen 7-8-9** für einen externen Regler: 24 V Versorgung und eine analoge
 Steuerspannung, die die Vorlauftemperatur vorgibt. Dieses Projekt ersetzt den alten Regler durch einen ESP8266.
 
-### Ziel: Plug & Play statt VRT-QZA
+### Plug & Play statt VRT-QZA
 
-Ziel ist ein **direkter Ersatz für den Vaillant-Raumregler VRT-QZA / VRT-PZA**: alten Regler von der Wand
+Die Idee: ein **direkter Ersatz für den Vaillant-Raumregler VRT-QZA / VRT-PZA**. Alten Regler von der Wand
 abziehen, neues Gerät auf die **originale Wand-Grundplatte** aufclipsen. Keine neuen Kabel, nichts an den Klemmen
 schrauben, nichts an der Therme ändern. Der Rückbau auf den Originalregler dauert Sekunden.
 
-<img src="docs/images/vrt-qza-baseplate.webp" width="420" alt="Originale Grundplatte des VRT-QZA mit den Klemmen 7-8-9">
+<img src="docs/images/vrt-qza-baseplate.jpg" width="420" alt="Originale Grundplatte des VRT-QZA mit den Klemmen 7-8-9">
 
 *Originale Grundplatte des VRT-QZA: die drei Adern von der Therme (Klemmen 7, 8, 9) bleiben, wie sie sind.*
 
-Das ist ein **Ziel, noch nicht umgesetzt**: Das aktuelle Gerät läuft, das Aufsteckgehäuse gibt es noch nicht.
+**Heute** ist der Prototyp von Hand in das Gehäuse eines originalen VRT-QZA eingebaut (NodeMCU, OPV-Platine, RTC
+und Bedienteil, siehe [hardware/](hardware/)) und wird auf die originale Grundplatte geklipst.
+**Ziel** ist eine Version, die jeder ohne Verdrahtung nachbauen kann: eine Platine oder ein Aufsteckgehäuse
+passend zur Grundplatte.
 
 ## Funktionen
 

@@ -31,17 +31,35 @@ op-amp has stayed the same since the beginning. In detail:
 > **Work in progress.** The next hardware revision is planned with an ESP32, a better built-in temperature
 > sensor, a new display and operating concept, and as a clip-on replacement for the VRT-QZA.
 >
-> **TODO:** photo of the running unit, values of R4/R5.
+## Photos of the running unit
+
+The prototype is hand-wired into the housing of an original VRT-QZA. The original thermostat PCB with its contacts
+stays in the housing, so the unit clips onto the original wall baseplate like the old thermostat.
+
+| | |
+|---|---|
+| ![Inside overview](../docs/images/inside-overview.jpg) | ![NodeMCU and DS3231](../docs/images/inside-nodemcu-ds3231.jpg) |
+| Inside: NodeMCU, op-amp board and DS3231 on the left, control panel with OLED in the dial window | NodeMCU and DS3231 (flying wires), NTC lead at the bottom |
+| ![Op-amp board](../docs/images/inside-opamp-board.jpg) | ![Wiring](../docs/images/inside-wiring.jpg) |
+| Hand-etched op-amp board (LM324) | Wiring between NodeMCU and the board in the housing |
+| ![Original PCB](../docs/images/vrt-qza-original-pcb.jpg) | ![Display](../docs/images/display.jpg) |
+| Original VRT-QZA PCB with the contacts to the baseplate | Control panel in operation |
 
 ## Target: clip-on replacement for the VRT-QZA (next revision)
 
-The next revision should clip onto the **original VRT-QZA / VRT-PZA wall baseplate** instead of the old
-thermostat, with no rewiring.
+The running prototype already sits in an original VRT-QZA housing (see photos above), but it is hand-wired.
+The next revision should be reproducible: a PCB (or own clip-on housing) for the **original VRT-QZA / VRT-PZA wall
+baseplate**, with no rewiring.
 
-![VRT-QZA baseplate](../docs/images/vrt-qza-baseplate.webp)
+![VRT-QZA baseplate](../docs/images/vrt-qza-baseplate.jpg)
 
 The baseplate has three screw terminals for the wires from the boiler. Next to each screw is a spring contact,
-which the original thermostat plugs into. The plate is labelled "low voltage only".
+which the thermostat plugs into. The label reads "Nur Kleinspannung / low voltage", **15–24 V, I ≤ 10 mA**,
+and shows the terminal assignment for VC/VCW boilers (7, 8, 9).
+
+> **Note on the 10 mA rating:** the label rates the original thermostat at ≤ 10 mA. The ESP and display draw more
+> from terminal 7. This has run without problems on a VCW 182 E for three years, but on other boilers check that
+> the 24 V supply stays stable (measure the current and voltage under Wi-Fi load).
 
 Requirements for the new board and housing:
 
@@ -76,7 +94,8 @@ about 11.8 V (stage 1) to 16.2 V (stage 9); below that the burner stays off
 Signal chain (unchanged since the beginning, `Archiv/Thermostat_with_Relais.sch`):
 
 1. The ESP outputs PWM on GPIO2 (1 kHz, 8 bit).
-2. R4/R5 and C4 (10 µF) smooth the PWM into a DC voltage.
+2. C4 (10 µF) at the op-amp input smooths the PWM into a DC voltage. (R4/R5 in the schematic were only
+   positions for trying out values during development and are not fitted in the final build.)
 3. IC1 (LM324, powered from the boiler's 24 V) amplifies it as a non-inverting amplifier,
    gain 1 + R6/R7 = 1 + 20 k/4.7 k ≈ 5.3, so 3.3 V → ≈ 17 V maximum, and drives terminal 8.
 4. "Boiler off" = PWM 0 → 0 V on terminal 8.
@@ -91,7 +110,6 @@ output and D2 in the op-amp supply.
 | Ref | Part | Value / type |
 |---|---|---|
 | IC1 | Quad op-amp | LM324D (SO-14) |
-| R4, R5 | Resistors 0805 | PWM filter – **value TODO** |
 | C4 | Capacitor 0805 | 10 µF |
 | R6 | Resistor 0805 | 20 kΩ (feedback) |
 | R7 | Resistor 0805 | 4.7 kΩ (to GND) |
@@ -127,5 +145,4 @@ I²C addresses: OLED 0x3C, DS3231 0x68.
 
 ### Open points
 
-- Values of R4/R5 (PWM filter).
-- Photo of the running unit.
+- Exact measurements of the baseplate contacts and latches for a reproducible version.

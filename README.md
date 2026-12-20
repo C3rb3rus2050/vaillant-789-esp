@@ -9,7 +9,13 @@ with physical buttons, an OLED display and a safe stand-alone fallback.
 > 🚧 **Work in progress** – running stable 24/7 on a **Vaillant VCW 182 E** since 2023, still being developed
 > (ESP32, better temperature sensor, new display and controls are planned; see the roadmap).
 
-<!-- TODO: photo of the installed board + screenshot of the dashboard -->
+<p>
+  <img src="docs/images/vrt-qza-front.jpg" width="49%" alt="The controller inside an original VRT-QZA housing on the wall">
+  <img src="docs/images/display.jpg" width="40%" alt="OLED display with time, room temperature, heating state, flow stage and setpoint">
+</p>
+
+*Left: the controller inside the housing of an original Vaillant VRT-QZA, on the original wall baseplate.
+Right: the display with time, heating state, flow stage and setpoint.*
 
 ## Why
 
@@ -17,17 +23,19 @@ Newer Vaillant boilers speak eBUS and are well covered by [ebusd](https://github
 Many older units only have the **7-8-9 terminal** for an external room controller: a 24 V supply plus an analog
 control voltage that sets the flow temperature. This project replaces the old controller with an ESP8266.
 
-### Goal: plug & play replacement for the VRT-QZA
+### Plug & play replacement for the VRT-QZA
 
-The target is a **drop-in replacement for the Vaillant VRT-QZA / VRT-PZA room thermostat**: take the old
+The idea: a **drop-in replacement for the Vaillant VRT-QZA / VRT-PZA room thermostat**. Take the old
 thermostat off the wall and clip the new unit onto the **original wall baseplate**. No new cables, no screwing
 on terminals, no changes in the boiler. Going back to the original thermostat takes seconds.
 
-<img src="docs/images/vrt-qza-baseplate.webp" width="420" alt="Original VRT-QZA wall baseplate with the 7-8-9 terminals">
+<img src="docs/images/vrt-qza-baseplate.jpg" width="420" alt="Original VRT-QZA wall baseplate with the 7-8-9 terminals">
 
 *Original VRT-QZA wall baseplate: the three wires from the boiler (terminals 7, 8, 9) stay where they are.*
 
-This is a **goal, not yet done**: the current unit works, but the clip-on housing does not exist yet.
+**Today** the prototype is hand-wired into the housing of an original VRT-QZA (NodeMCU, op-amp board, RTC and
+control panel, see [hardware/](hardware/)) and clips onto the original baseplate.
+**Goal** is a version anyone can rebuild without hand wiring: one PCB or a clip-on housing that fits the baseplate.
 
 ## Features
 
