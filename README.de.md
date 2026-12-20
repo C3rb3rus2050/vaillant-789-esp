@@ -27,6 +27,8 @@ schrauben, nichts an der Therme ändern. Der Rückbau auf den Originalregler dau
 
 *Originale Grundplatte des VRT-QZA: die drei Adern von der Therme (Klemmen 7, 8, 9) bleiben, wie sie sind.*
 
+Das ist ein **Ziel, noch nicht umgesetzt**: Das aktuelle Gerät läuft, das Aufsteckgehäuse gibt es noch nicht.
+
 ## Funktionen
 
 - **Vorlauftemperatur in 9 Stufen** (gemessen ≈ 32 °C … 84 °C): PWM → geglättet → verstärkt auf die
@@ -104,7 +106,7 @@ siehe [docs/](docs/). Jede Anlage weicht ab.
 
 ## Geplant
 
-- [ ] **Aufsteckgehäuse für die originale Grundplatte VRT-QZA/VRT-PZA** (Plug & Play, ohne Umverdrahtung)
+- [ ] **Aufsteckgehäuse für die originale Grundplatte VRT-QZA/VRT-PZA** (Plug & Play, ohne Umverdrahtung) – 🙋 Hilfe gesucht
 - [ ] Nächste Hardware-Version mit **ESP32**
 - [ ] Besserer eingebauter Raumtemperatur-Sensor
 - [ ] Neues Display und neues Bedienkonzept
@@ -115,7 +117,15 @@ siehe [docs/](docs/). Jede Anlage weicht ab.
 
 ## Mitmachen
 
-Issues und Pull Requests sind willkommen, besonders Messwerte von anderen Thermen.
+Das ist ein Freizeitprojekt neben Vollzeitjob und Familie. Es geht schubweise voran, und Antworten auf Issues
+können dauern. Support gibt es nach Möglichkeit, ohne Zusage.
+
+Hilfe ist sehr willkommen, besonders bei:
+- **3D-/Gehäusekonstruktion** für den Aufsteck-Ersatz des VRT-QZA
+- Messwerten und Erfahrungen mit anderen Thermen
+- Anbindung an Home Assistant / ESPHome
+
+Issues und Pull Requests sind willkommen.
 
 ## Lizenz
 

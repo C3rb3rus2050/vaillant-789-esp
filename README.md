@@ -27,6 +27,8 @@ on terminals, no changes in the boiler. Going back to the original thermostat ta
 
 *Original VRT-QZA wall baseplate: the three wires from the boiler (terminals 7, 8, 9) stay where they are.*
 
+This is a **goal, not yet done**: the current unit works, but the clip-on housing does not exist yet.
+
 ## Features
 
 - **Flow temperature in 9 stages** (≈ 32 °C … 84 °C measured), generated as PWM → filtered → amplified to the
@@ -124,7 +126,7 @@ see [docs/](docs/). Your system will differ.
 
 ## Roadmap
 
-- [ ] **Clip-on housing for the original VRT-QZA/VRT-PZA baseplate** (plug & play, no rewiring)
+- [ ] **Clip-on housing for the original VRT-QZA/VRT-PZA baseplate** (plug & play, no rewiring) – 🙋 help wanted
 - [ ] Next hardware revision on an **ESP32**
 - [ ] Better built-in room temperature sensor
 - [ ] New display and operating concept
@@ -135,7 +137,15 @@ see [docs/](docs/). Your system will differ.
 
 ## Contributing
 
-Issues and pull requests are welcome, especially measurements from other boilers.
+This is a hobby project, developed alongside a full-time job and family. Progress comes in bursts, and answers
+to issues can take a while. Support is best effort.
+
+Help is very welcome, especially:
+- **3D/housing design** for the clip-on VRT-QZA replacement
+- measurements and reports from other boilers
+- Home Assistant / ESPHome integration
+
+Issues and pull requests are welcome.
 Documentation and code comments are partly German; English contributions are fine.
 
 ## License
