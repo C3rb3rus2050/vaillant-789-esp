@@ -34,7 +34,7 @@ Nach dem Flashen `room_temp` im Status-Topic mit einem Thermometer vergleichen u
 `TEMP_OFFSET` eintragen. `adc` zeigt den Rohwert, falls etwas nicht stimmt.
 
 Die Pinbelegung in `config.h` entspricht dem laufenden Aufbau und weicht teilweise von den Schaltplänen ab,
-siehe [../hardware/README.md](../hardware/README.md#known-differences-between-hardware-files-and-firmware).
+siehe [../hardware/README.md](../hardware/README.md#pin-assignment-of-the-running-board).
 
 ## Flashen
 

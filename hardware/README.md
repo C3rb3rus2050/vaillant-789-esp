@@ -100,19 +100,72 @@ No mains voltage is involved.
 Control panel (`Thermostat_Bedienteil.sch`): 128×64 SSD1306 OLED (I²C), 4 push buttons,
 per button 1 kΩ + 10 kΩ + 10 nF (RC debounce).
 
-## Known differences between hardware files and firmware
+## Pin assignment of the running board
 
-The firmware in `../firmware` runs on the installation, but its pin assignment does not fully match the
-schematics:
+Source: schematic `Archiv/Thermostat_with_Relais.sch`, control panel `Thermostat_Bedienteil.sch` and
+`firmware/include/config.h`. Rows marked ⚠️ do not match between schematic and firmware; there the running unit
+was presumably modified by hand (**to be confirmed**).
 
-| Function | Firmware (`config.h`) | Schematics |
+### ESP-12E/F (IC2)
+
+| GPIO | Net in schematic | Use in firmware | Notes |
+|---|---|---|---|
+| GPIO2 | `GPIO2` → JP1 pin 2 | `PIN_HEATER`: PWM output to the boiler | Jumper JP1 2–1 = PWM stage, 2–3 = relay. Must be HIGH at boot |
+| GPIO4 | `SDA` | I²C SDA (OLED, DS3231) | to JP6 pin 4 |
+| GPIO5 | `SCL` | I²C SCL (OLED, DS3231) | to JP6 pin 3 |
+| GPIO16 | `TASTER1` → JP5 pin 1 | `PIN_TASTER3`: room setpoint up | |
+| GPIO12 | `TASTER2` → JP5 pin 2 | `PIN_TASTER2`: room setpoint down | |
+| GPIO14 | `TASTER3` → JP5 pin 3 | `PIN_TASTER5`: flow stage up | |
+| GPIO15 | `TASTER5` → JP5 pin 5 | `PIN_TASTER1`: heating on/off | Pull-down (1 kΩ on the control panel); must be LOW at boot |
+| ⚠️ GPIO13 | `TEMP` (DS18B20 data, 4.7 kΩ pull-up R2) | `PIN_TASTER4`: flow stage down | JP5 pin 4 is not connected in the schematic |
+| ⚠️ A0 (ADC) | not connected | NTC room sensor (voltage divider) | `ADC_FULLSCALE_V` = 3.2 assumes a NodeMCU-style divider; a bare ESP-12 measures 0–1.0 V |
+| GPIO0 | `GPIO0` → R9 470 Ω → JP3 | boot mode | close JP3 while resetting = flash mode |
+| RST | `RST` → R10 470 Ω → JP4 | reset | close JP4 = reset |
+| GPIO1 / GPIO3 | `RX` / `TX` → JP2 | serial log, 115200 baud | |
+| EN | VCC | – | |
+
+Relay K1 (via R1 100 kΩ → Q1) is driven from JP1 pin 3 (`REL`). The firmware has no relay output; it is only
+used if JP1 is set to 2–3, and then GPIO2 switches the relay instead of the PWM stage.
+
+### Connectors
+
+**X1 – boiler (5-pole, 5.0 mm)**
+
+| Pin | Net | Boiler terminal |
 |---|---|---|
-| Button "flow down" (TASTER4) | GPIO13 | not drawn; GPIO13 is the DS18B20 |
-| Room temperature | NTC on A0 | DS18B20 on GPIO13 |
-| ADC scale | 3.2 V (NodeMCU divider) | bare ESP-12 has 1.0 V |
-| RTC | DS3231 (optional) | only in the new draft `Thermostat.sch` |
+| 1 | `24VDC-` | 9 (ground) |
+| 2 | `24VDC+` | 7 (+24 V) |
+| 3 | `SIGNAL` | 8 (control voltage) |
+| 4 | `IN` | relay contact (potential-free) |
+| 5 | `OUT` | relay contact (potential-free) |
 
-The control panel has 4 buttons drawn, the firmware uses 5.
+**JP5 – buttons to control panel (1×7)**, buttons switch to VCC (active high)
 
-> **TODO before release:** document how the running unit is actually wired (modifications on the board),
-> or align `config.h` with the schematic.
+| Pin | Net | GPIO | Button on control panel | Function (firmware) |
+|---|---|---|---|---|
+| 1 | `TASTER1` | 16 | S1 | setpoint up |
+| 2 | `TASTER2` | 12 | S3 | setpoint down |
+| 3 | `TASTER3` | 14 | S5 | flow stage up |
+| 4 | – | ⚠️ (13 in firmware) | not drawn | flow stage down |
+| 5 | `TASTER5` | 15 | S4 | heating on/off |
+| 6 | `VCC` | | | 3.3 V |
+| 7 | `GND` | | | |
+
+**JP6 – I²C to control panel (1×4):** 1 VCC (3.3 V) · 2 GND · 3 SCL · 4 SDA. The OLED (SSD1306, address 0x3C) sits
+on the control panel.
+
+**JP2 – FTDI programming (1×6):** 2 RX (← ESP TXD) · 3 TX (→ ESP RXD) · 4 VCC (3.3 V) · 6 GND · 1, 5 not connected.
+Use a 3.3 V adapter.
+
+**JP1 – output select (1×3):** 1 PWM stage · 2 GPIO2 · 3 relay driver.
+
+**JP3 / JP4:** flash / reset jumpers.
+
+### Open points
+
+- ⚠️ How is the 5th button (flow stage down) wired to GPIO13 on the running unit, and is the DS18B20 fitted?
+- ⚠️ How is the NTC connected to A0 (series resistor, NTC to GND or to 3.3 V)? Firmware: 100 kΩ NTC (B 3950)
+  with 100 kΩ series resistor, `NTC_TO_GND = false`.
+- Is a DS3231 RTC connected (e.g. via JP6)? The firmware works without it.
+- R8 (10 kΩ) has both ends on VCC in the schematic, probably an intended EN pull-up.
+- Values of R4/R5 (PWM filter).
