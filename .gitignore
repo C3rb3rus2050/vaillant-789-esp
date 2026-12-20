@@ -1,0 +1,13 @@
+# PlatformIO
+.pio/
+.vscode/
+# Zugangsdaten
+firmware/include/secrets.h
+# Eagle-Backups
+*.b#?
+*.s#?
+*.l#?
+*.lck
+
+# KiCad-Benutzereinstellungen
+*.kicad_prl

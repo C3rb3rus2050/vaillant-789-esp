@@ -1,0 +1,146 @@
+# Vaillant 7-8-9 ESP controller
+
+**WiFi/MQTT control for older Vaillant gas boilers via the analog 7-8-9 terminal.**
+Switch the boiler on and off and set the flow temperature from Home Assistant, Node-RED or any MQTT client,
+with physical buttons, an OLED display and a safe stand-alone fallback.
+
+🇩🇪 [Deutsche Version](README.de.md)
+
+> 🚧 **Work in progress** – running stable 24/7 on a **Vaillant VCW 182 E** since 2023, still being developed
+> (ESP32, better temperature sensor, new display and controls are planned; see the roadmap).
+
+<!-- TODO: photo of the installed board + screenshot of the dashboard -->
+
+## Why
+
+Newer Vaillant boilers speak eBUS and are well covered by [ebusd](https://github.com/john30/ebusd).
+Many older units only have the **7-8-9 terminal** for an external room controller: a 24 V supply plus an analog
+control voltage that sets the flow temperature. This project replaces the old controller with an ESP8266.
+
+### Goal: plug & play replacement for the VRT-QZA
+
+The target is a **drop-in replacement for the Vaillant VRT-QZA / VRT-PZA room thermostat**: take the old
+thermostat off the wall and clip the new unit onto the **original wall baseplate**. No new cables, no screwing
+on terminals, no changes in the boiler. Going back to the original thermostat takes seconds.
+
+<img src="docs/images/vrt-qza-baseplate.webp" width="420" alt="Original VRT-QZA wall baseplate with the 7-8-9 terminals">
+
+*Original VRT-QZA wall baseplate: the three wires from the boiler (terminals 7, 8, 9) stay where they are.*
+
+## Features
+
+- **Flow temperature in 9 stages** (≈ 32 °C … 84 °C measured), generated as PWM → filtered → amplified to the
+  11.8–16.2 V control voltage of terminal 8
+- **Boiler on/off** over MQTT, from the dashboard or by button
+- **Buttons and dashboard stay in sync**: setpoint, flow stage and on/off live on the ESP, survive reboots and
+  are reported back over MQTT
+- **Safe start**: after a reboot the boiler stays off until the controller (Node-RED) checks in (max. 3 min)
+- **Fallback mode**: no heartbeat for 15 min → the ESP regulates on its own using a local NTC sensor,
+  incl. frost protection at 12 °C
+- **Never blocks**: works without WiFi, MQTT, internet, display or RTC
+- OLED display with night dimming, DS3231 RTC as time backup, NTP with automatic DST, OTA updates
+- JSON status topic with mode, stage, sensor value and RSSI
+
+## ⚠️ Safety and disclaimer
+
+This project interfaces with a **gas-fired appliance**. Use at your own risk; no warranty of any kind (see licenses).
+
+- The boiler's own safety devices (flame monitoring, overheat cut-off, pressure switch) are **not touched**.
+  The board only uses the low-voltage 7-8-9 interface that Vaillant provides for external controllers.
+- Only work on the boiler with power disconnected. Do not open the gas or flue side.
+- Check the terminal assignment in the installation manual of **your** boiler before connecting anything.
+- If in doubt, ask a qualified heating engineer. Modifications may affect warranty or insurance.
+
+## Compatibility
+
+| Boiler | Status |
+|---|---|
+| Vaillant VCW 182 E | ✅ running since 2023 |
+| Room thermostat being replaced | VRT-QZA (VRT-PZA probably identical baseplate) |
+| other Vaillant units with 7-8-9 terminal | ❓ probably — please report in an issue |
+
+## How it works
+
+```
+Home Assistant / Node-RED ──MQTT──► ESP8266 ──PWM──► optocoupler ─► RC filter ─► LM324 (×5.3) ──► terminal 8
+                                       ▲                                                            terminal 7: +24 V
+                         buttons, OLED, NTC, DS3231                                                 terminal 9: GND
+```
+
+The control logic (heating curve, room control, schedules) runs in Node-RED or Home Assistant.
+The ESP executes `on/off` and `stage 1–9` and takes over on its own if the controller goes silent.
+
+## Repository layout
+
+| Folder | Content |
+|---|---|
+| [`firmware/`](firmware/) | ESP8266 firmware (PlatformIO, Arduino framework) |
+| [`hardware/`](hardware/) | Eagle schematics and boards, bill of materials, interface description |
+| [`docs/`](docs/) | Measurements of the 7-8-9 interface, OTA guide |
+
+## Quick start
+
+1. Build the hardware, see [hardware/README.md](hardware/README.md).
+2. Install [PlatformIO](https://platformio.org/).
+3. `cp firmware/include/secrets_example.h firmware/include/secrets.h` and enter WiFi/MQTT credentials.
+4. Check the sensor and board settings in `firmware/include/config.h`.
+5. Flash: `cd firmware && pio run -e esp8266 -t upload`
+6. Your controller must publish `home/vaillant/esp1/Reboot = 1` regularly (heartbeat, at least every 15 min)
+   plus `heaterOn/Off` and `Vorlauftemp`, see the MQTT table below.
+
+Details: [firmware/README.md](firmware/README.md).
+
+## MQTT topics
+
+Base topic: `home/vaillant/esp1/` (configurable in `config.h`).
+
+| Direction | Topic | Payload | Meaning |
+|---|---|---|---|
+| → ESP | `heaterOn/Off` | `on` / `off` | Boiler on/off (result of your control logic, retained) |
+| → ESP | `Vorlauftemp` | `1`–`9` | Flow temperature stage (retained) |
+| → ESP | `Reboot` | `1` / `0` | `1` = controller alive (heartbeat), `0` = restart ESP |
+| → ESP | `cmd/setpoint` | `10`–`28` | Room setpoint (dashboard) |
+| → ESP | `cmd/vorlauf` | `1`–`9` | Manual flow stage (dashboard) |
+| → ESP | `cmd/enabled` | `on` / `off` | Heating enabled |
+| → ESP | `automode` | `on` / `off` | Automatic mode: locks setpoint/stage buttons |
+| → ESP | `cmd/display` | `auto` / `on` / `off` | Display power |
+| → ESP | `cmd/brightness_day`, `cmd/brightness_night` | `1`–`100` | Display brightness in % |
+| → ESP | `targetTemp`, `current-temperature/get`, `HeizungStatus` | text | Display only |
+| ESP → | `state/setpoint`, `state/vorlauf`, `state/enabled` | value | Current settings (retained) |
+| ESP → | `status` | JSON | Mode, stage, flow temp, sensor, RSSI, uptime (retained) |
+| ESP → | `online` | `1` / `0` | Online state (last will) |
+| ESP → | `Watchdog` | `Alive` | Every 60 s |
+| ESP → | `fallback/temperature` | °C | Local NTC reading |
+
+## Measured flow temperatures
+
+| Stage | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Control voltage (V) | 11.8 | 12.4 | 12.9 | 13.5 | 14.0 | 14.6 | 15.1 | 15.7 | 16.2 |
+| Flow temperature (°C, mean) | 32 | 36 | 42 | 47 | 52 | 57 | 67 | 76 | 84 |
+
+Voltages are interpolated between the measured end points; temperatures measured on a VCW 182 E,
+see [docs/](docs/). Your system will differ.
+
+## Roadmap
+
+- [ ] **Clip-on housing for the original VRT-QZA/VRT-PZA baseplate** (plug & play, no rewiring)
+- [ ] Next hardware revision on an **ESP32**
+- [ ] Better built-in room temperature sensor
+- [ ] New display and operating concept
+- [ ] Home Assistant MQTT discovery (boiler appears as `climate` entity automatically)
+- [ ] ESPHome configuration as an alternative firmware
+- [ ] Gerber files and photos
+- [ ] Reports from other boiler models
+
+## Contributing
+
+Issues and pull requests are welcome, especially measurements from other boilers.
+Documentation and code comments are partly German; English contributions are fine.
+
+## License
+
+- Firmware and documentation: [MIT](LICENSE)
+- Hardware (schematics, boards): [CERN-OHL-P-2.0](hardware/LICENSE)
+
+Vaillant is a trademark of Vaillant GmbH. This project is not affiliated with or endorsed by Vaillant.
