@@ -1,6 +1,6 @@
 # Firmware (ESP8266)
 
-Version des laufenden Geräts. Für die nächste Hardware: [../firmware-esp32c3](../firmware-esp32c3/).
+Version des laufenden Geräts. Für die nächste Hardware (vorläufig, ungetestet): [../firmware-esp32c3](../firmware-esp32c3/).
 
 PlatformIO-Projekt, Arduino-Framework. Board in `platformio.ini`: `nodemcuv2` (ESP-12E).
 

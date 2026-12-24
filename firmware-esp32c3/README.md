@@ -1,6 +1,6 @@
-# Firmware (ESP32-C3 SuperMini)
+# Firmware (ESP32-C3 SuperMini) – vorläufig
 
-> 🚧 **Noch nicht auf echter Hardware getestet.** Der Code lässt sich bauen, und die Logik wurde am PC mit
+> 🚧 **Vorläufige Version, noch nicht auf echter Hardware getestet.** Sie kann sich noch ändern. Der Code lässt sich bauen, und die Logik wurde am PC mit
 > nachgebildeten Bausteinen geprüft. Im Dauerbetrieb läuft bisher nur die [ESP8266-Version](../firmware/).
 
 Firmware für die nächste Hardware-Version (Thermostat- und Bedienteil-Platine, bestellt, Dateien noch nicht

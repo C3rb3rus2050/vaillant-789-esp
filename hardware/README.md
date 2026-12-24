@@ -29,7 +29,7 @@ op-amp has stayed the same since the beginning. In detail:
 The PDFs show the schematics for anyone without Eagle or KiCad.
 
 > **Work in progress.** The next hardware revision uses an ESP32-C3 SuperMini and an SHT31 temperature sensor. The
-> boards are ordered but not tested; the files will follow. Firmware and pin assignment:
+> boards are ordered but not tested; the files will follow. Preliminary firmware and pin assignment:
 > [../firmware-esp32c3/](../firmware-esp32c3/).
 >
 ## Photos of the running unit

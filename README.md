@@ -7,7 +7,7 @@ with physical buttons, an OLED display and a safe stand-alone fallback.
 🇩🇪 [Deutsche Version](README.de.md)
 
 > 🚧 **Work in progress** – running stable 24/7 on a **Vaillant thermoblock VCW A 182 E** since 2023, still being developed
-> (ESP32-C3 firmware is written but **not yet tested on real hardware**; see the roadmap).
+> (the ESP32-C3 firmware is **preliminary and not yet tested on real hardware**; see the roadmap).
 
 <p>
   <img src="docs/images/vrt-qza-front.jpg" width="49%" alt="The controller inside an original VRT-QZA housing on the wall">
@@ -86,7 +86,7 @@ The ESP executes `on/off` and `stage 1–9` and takes over on its own if the con
 | Folder | Content |
 |---|---|
 | [`firmware/`](firmware/) | ESP8266 firmware (PlatformIO, Arduino framework), the version in operation |
-| [`firmware-esp32c3/`](firmware-esp32c3/) | ESP32-C3 firmware for the next hardware revision (SHT31 sensor, buttons via PCF8574), **untested on hardware** |
+| [`firmware-esp32c3/`](firmware-esp32c3/) | ESP32-C3 firmware for the next hardware revision (SHT31 sensor, buttons via PCF8574), **preliminary, untested on hardware** |
 | [`hardware/`](hardware/) | Eagle schematics and boards, bill of materials, interface description |
 | [`docs/`](docs/) | Measurements of the 7-8-9 interface, OTA guide |
 | [`examples/`](examples/) | Node-RED flow and Home Assistant package to get started |
@@ -139,7 +139,7 @@ see [docs/](docs/). Your system will differ.
 ## Roadmap
 
 - [ ] **Clip-on housing for the original VRT-QZA/VRT-PZA baseplate** (plug & play, no rewiring) – 🙋 help wanted
-- [ ] Next hardware revision on an **ESP32-C3**: [firmware](firmware-esp32c3/) written, boards ordered, test on real hardware pending
+- [ ] Next hardware revision on an **ESP32-C3**: preliminary [firmware](firmware-esp32c3/) written, boards ordered, test on real hardware pending
 - [ ] Better built-in room temperature sensor (SHT31, supported by the ESP32-C3 firmware, test pending)
 - [ ] New display and operating concept
 - [ ] Home Assistant MQTT discovery (boiler appears as `climate` entity automatically)
