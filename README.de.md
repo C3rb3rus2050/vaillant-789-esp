@@ -7,7 +7,7 @@ MQTT-Client. Mit Tastern, OLED-Display und einem sicheren Notbetrieb ohne Server
 🇬🇧 [English version](README.md)
 
 > 🚧 **Work in progress** – läuft seit 2023 stabil rund um die Uhr an einer **Vaillant thermoblock VCW A 182 E** und wird
-> weiterentwickelt (ESP32, besserer Temperatursensor, neues Display und neue Bedienung sind geplant).
+> weiterentwickelt (die Firmware für den ESP32-C3 ist geschrieben, aber **noch nicht auf echter Hardware getestet**).
 
 <p>
   <img src="docs/images/vrt-qza-front.jpg" width="49%" alt="Die Steuerung im Gehäuse eines originalen VRT-QZA an der Wand">
@@ -88,7 +88,8 @@ Der ESP setzt `ein/aus` und `Stufe 1–9` um und übernimmt selbst, wenn der Reg
 
 | Ordner | Inhalt |
 |---|---|
-| [`firmware/`](firmware/) | ESP8266-Firmware (PlatformIO, Arduino) |
+| [`firmware/`](firmware/) | ESP8266-Firmware (PlatformIO, Arduino), die Version im Betrieb |
+| [`firmware-esp32c3/`](firmware-esp32c3/) | ESP32-C3-Firmware für die nächste Hardware-Version (Fühler SHT31, Taster über PCF8574), **auf Hardware ungetestet** |
 | [`hardware/`](hardware/) | Eagle-Schaltpläne und Platinen, Stückliste, Beschreibung der Schnittstelle |
 | [`docs/`](docs/) | Messreihen der 7-8-9-Schnittstelle, OTA-Anleitung |
 | [`examples/`](examples/) | Node-RED-Flow und Home-Assistant-Paket für den Einstieg |
@@ -119,8 +120,8 @@ siehe [docs/](docs/). Jede Anlage weicht ab.
 ## Geplant
 
 - [ ] **Aufsteckgehäuse für die originale Grundplatte VRT-QZA/VRT-PZA** (Plug & Play, ohne Umverdrahtung) – 🙋 Hilfe gesucht
-- [ ] Nächste Hardware-Version mit **ESP32**
-- [ ] Besserer eingebauter Raumtemperatur-Sensor
+- [ ] Nächste Hardware-Version mit **ESP32-C3**: [Firmware](firmware-esp32c3/) geschrieben, Platinen bestellt, Test auf echter Hardware offen
+- [ ] Besserer eingebauter Raumtemperatur-Sensor (SHT31, von der ESP32-C3-Firmware unterstützt, Test offen)
 - [ ] Neues Display und neues Bedienkonzept
 - [ ] Home Assistant MQTT Discovery (Therme erscheint automatisch als `climate`-Entität)
 - [ ] ESPHome-Konfiguration als alternative Firmware

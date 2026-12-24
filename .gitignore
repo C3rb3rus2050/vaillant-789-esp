@@ -3,6 +3,7 @@
 .vscode/
 # Zugangsdaten
 firmware/include/secrets.h
+firmware-esp32c3/include/secrets.h
 # Eagle-Backups
 *.b#?
 *.s#?

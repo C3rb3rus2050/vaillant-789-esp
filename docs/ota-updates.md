@@ -2,7 +2,7 @@
 
 ## Ablauf
 
-1. Der PC schickt eine Einladung per UDP an den ESP (Port 8266).
+1. Der PC schickt eine Einladung per UDP an den ESP (Port 8266, beim ESP32-C3 Port 3232).
 2. **Der ESP baut danach selbst eine TCP-Verbindung zum PC auf** und holt die Firmware dort ab.
 
 Schritt 2 blockiert die Windows-Firewall, solange keine Regel existiert. Typischer Fehler:
@@ -30,6 +30,9 @@ Schritt 2 blockiert die Windows-Firewall, solange keine Regel existiert. Typisch
 |---|---|
 | USB | `pio run -e esp8266 -t upload` |
 | WLAN (OTA) | `pio run -e esp8266_ota -t upload` |
+
+Für den ESP32-C3 im Ordner `firmware-esp32c3/`: `pio run -e esp32c3 -t upload` bzw.
+`pio run -e esp32c3_ota -t upload --upload-port <IP deines ESP>`. Firewall-Regel und Passwort-Variable gelten für beide.
 
 Hinweise:
 - Während des Updates schaltet der ESP die Therme aus (`ArduinoOTA.onStart`) und startet danach neu.
