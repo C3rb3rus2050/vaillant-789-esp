@@ -147,6 +147,15 @@ see [docs/](docs/). Your system will differ.
 - [ ] Gerber files and photos
 - [ ] Reports from other boiler models
 
+## Similar projects
+
+- [vaillant-789-thermostat](https://github.com/The-BlackJack/vaillant-789-thermostat) by The-BlackJack: wall thermostat for the 7-8-9 interface with
+  ESP32-C3, ESPHome, e-paper display, KiCad boards and a 3D-printed enclosure. Replaces a calorMATIC 332, tested on an
+  atmoTEC VCW 194/3-C-HL (documentation in German).
+
+> ⚠️ **The terminals are assigned differently there:** supply (24 V) on terminal 8 and control signal on terminal 7. On the
+> thermoblock used here it is the other way round. Measure your boiler first; the two circuits are not interchangeable.
+
 ## Contributing
 
 This is a hobby project, developed alongside a full-time job and family. Progress comes in bursts, and answers

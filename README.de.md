@@ -128,6 +128,15 @@ siehe [docs/](docs/). Jede Anlage weicht ab.
 - [ ] Gerber-Dateien und Fotos
 - [ ] Rückmeldungen zu anderen Thermen
 
+## Ähnliche Projekte
+
+- [vaillant-789-thermostat](https://github.com/The-BlackJack/vaillant-789-thermostat) von The-BlackJack: Wandthermostat für die
+  7-8-9-Schnittstelle mit ESP32-C3, ESPHome, E-Paper-Display, KiCad-Platinen und 3D-Druck-Gehäuse. Ersetzt einen
+  calorMATIC 332, getestet an einer atmoTEC VCW 194/3-C-HL.
+
+> ⚠️ **Die Klemmen sind dort anders belegt:** Versorgung (24 V) an Klemme 8, Stellsignal an Klemme 7. Beim hier verwendeten
+> thermoblock ist es umgekehrt. Vorher an der eigenen Therme messen, die Schaltungen sind nicht austauschbar.
+
 ## Mitmachen
 
 Das ist ein Freizeitprojekt neben Vollzeitjob und Familie. Es geht schubweise voran, und Antworten auf Issues
