@@ -6,7 +6,7 @@ MQTT-Client. Mit Tastern, OLED-Display und einem sicheren Notbetrieb ohne Server
 
 🇬🇧 [English version](README.md)
 
-> 🚧 **Work in progress** – läuft seit 2023 stabil rund um die Uhr an einer **Vaillant thermoblock VCW A 182 E** und wird
+> 🚧 **Work in progress** – 2020 begonnen, läuft seit 2023 stabil rund um die Uhr an einer **Vaillant thermoblock VCW A 182 E** und wird
 > weiterentwickelt (die Firmware für den ESP32-C3 ist **vorläufig und noch nicht auf echter Hardware getestet**).
 
 <p>

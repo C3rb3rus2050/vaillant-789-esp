@@ -6,7 +6,7 @@ with physical buttons, an OLED display and a safe stand-alone fallback.
 
 🇩🇪 [Deutsche Version](README.de.md)
 
-> 🚧 **Work in progress** – running stable 24/7 on a **Vaillant thermoblock VCW A 182 E** since 2023, still being developed
+> 🚧 **Work in progress** – started in 2020, running stable 24/7 on a **Vaillant thermoblock VCW A 182 E** since 2023, still being developed
 > (the ESP32-C3 firmware is **preliminary and not yet tested on real hardware**; see the roadmap).
 
 <p>
